@@ -1,5 +1,5 @@
 # f2dot
-
+ 
 [f2dot](https://github.com/shaniaki/f2dot) stands for ForSyDe-to-DOT graph. It
 plots any (currently) [ForSyDe-SystemC](https://github.com/shaniaki/ForSyDe-SystemC)
 generated XML intermediate representation into [DOT](http://www.graphviz.org/) graphs, or any visual representation for them.
@@ -26,14 +26,12 @@ command line.
 ### Building your own binary
 
 If your OS is not specified among the pre-built distributions, or would
-like to build it on your own, the tool comes with a [
-distutils](https://docs.python.org/2/library/distutils.html)
+like to build it on your own, the tool comes with a [distutils](https://docs.python.org/2/library/distutils.html)
 installer.
 
 The source files can be acquired from:
-
-* the [releases](https://github.com/shaniaki/f2dot/releases), for the latest stable release
-* the [repository](https://github.com/shaniaki/f2dot), by checking it out using an git client, for the full-featured program under development
+- the [releases](http://github.com/shaniaki/f2dot/releases), for the latest stable release
+- the [repository](http://github.com/shaniaki/f2dot), by checking it out using an git client, for the full-featured program under development
 
 As a prerequisite, a Python interpreter is needed (>=2.7) and
 the [Graphviz](http://www.graphviz.org/) tool chain (`libgraphviz-dev`).
@@ -83,29 +81,29 @@ herself.
 
 As in the previous section, the source installer can be acquired from:
 
-* the [releases](https://github.com/shaniaki/f2dot/releases), for the latest stable release
-* the [repository](https://github.com/shaniaki/f2dot), by checking it out using an git client, for the full-featured program under development
+* the [releases](https://github.com/shaniaki/f2dot/releases), for the latest stable release
+* the [repository](https://github.com/shaniaki/f2dot), by checking it out using an git client, for the full-featured program under development
 
 To be able to run these scripts, one needs to fulfill the following
 conditions:
 
- 1. have a Python interpreter (>=2.7) 1. install the
-[Graphviz](http://www.graphviz.org/) development libraries.
-On a Debian distribution of Linux, one can install it with the command:
-```
-sudo apt-get install libgraphviz-dev
-```
- 2. have installed the
+1. have a Python interpreter (>=2.7) 1. install the
+[Graphviz](http://www.graphviz.org/) development libraries. On a Debian distribution of Linux, one can install it with the command:
+  ```
+  sudo apt-get install libgraphviz-dev
+  ```
+2. have installed the
 [pygraphviz](http://pygraphviz.github.io/) Python API
 library. Using the[pip](https://pypi.python.org/pypi/pip)
 package manager, one can install pygraphviz using the command:
-```
-pip install pygraphviz
-```
+    ```
+    pip install pygraphviz
+    ```
 or, using a Debian package manager, an alternative way would be:
-```
-sudo apt-get install python-pygraphviz
-```
+    ```
+    sudo apt-get install python-pygraphviz
+    ```
+
 The installation is done by running the following command from the
 destination directory:
 ```
@@ -179,7 +177,7 @@ Altering the direction or detail level, we get the following graphs:
 
 | `f2dot top.xml --dir=TB`  | `f2dot top.xml --dir=TB --level=1` |
 | ------------------------- | ---------------------------------- |
-| [[images/top_TB.png]]     | [[top_TB_L1.png]]                  |
+| [[images/top_TB.png|width=200px|align=center]] | [[images/top_TB_L1.png|width=200px|align=center]] |
 
 
 The config file has numerous other options for customizing the output.
@@ -191,7 +189,7 @@ These tags are [XPath1.0](http://en.wikipedia.org/wiki/XPath) queries wrapped
 inside a minimal custom grammar for defining label layout. This grammar
 is defined as:
 
-|  |  |  |
+| c | c | c |
 | -- | -- | -- |
 | LABEL = R  | LABEL = | an INFO_TAG may/may not contain Row information |
 | R = R R  | R = {D}  | (any number of) Rows consist of Data surrounded by curly brackets `{}` |
@@ -205,13 +203,14 @@ list `dataX = [dataX[0], dataX[1], ...]`, the following INFO_TAG
 {query1} {query2 && query3 && query4}
 ```
 will enable f2dot to arrange the lable as:
-
-``    ||||||= `data1[0]` =|| ``\
-``    ||||||= `data1[1]` || ``\
-``    ||||||= `...` =|| ``\
-``    ||= `data2[0]` =||= `data3[0]` =||= `data4[0]` =||  ``\
-``    ||= `data2[1]` =||= `data3[1]` =||= `data4[1]` =||  ``\
-``    ||= `...` =||= `...` =||= `...` =|| ``
+```
+                data1[0]
+                data1[1]
+                  ...
+    data2[0]    data3[0]    data4[0]
+    data2[1]    data3[1]    data4[1]
+      ...         ...         ...
+```
 
 A good tutorial for XPath syntax may be found [here](http://www.w3schools.com/XPath/xpath_syntax.asp). Based
 on that, the following query
@@ -241,12 +240,15 @@ SIGNAL_INFO_TAGS={./@moc }
 ```
 we get the annotated graph:
 
-[[images/top_labeled.png]]
+[[images/top_labeled.png|align=center|width=200px]]
 
 ## Development
 
 The API documentation can be generated using the doxyfile in the source
 root folder:
+```
+doxygen dox
+```
 
 All packages and their purposes are documented. A new parser will be
 written as a new package in the `src` folder, which imports everything
