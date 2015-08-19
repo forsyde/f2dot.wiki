@@ -189,11 +189,11 @@ These tags are [XPath1.0](http://en.wikipedia.org/wiki/XPath) queries wrapped
 inside a minimal custom grammar for defining label layout. This grammar
 is defined as:
 
-| c | c | c |
-| -- | -- | -- |
-| LABEL = R  | LABEL = | an INFO_TAG may/may not contain Row information |
-| R = R R  | R = {D}  | (any number of) Rows consist of Data surrounded by curly brackets `{}` |
-| D = D && D  | D = query  | Data on the same Row is separated by `&&` and consists of XPath queries |
+| | | |
+| ------------- | ------------- | --- |
+| LABEL = R  | LABEL =  | an INFO_TAG may/may not contain Row information |
+| R = R R  | R = {D}  | (any number of) Rows consist of Data surrounded by curly brackets `{}` |
+| D = D && D | D = query | Data on the same Row is separated by && and consists of XPath queries |
 
 Since an XPath query returns a list of informations, through this
 grammar f2dot takes care of merging and zipping data in a relevant
