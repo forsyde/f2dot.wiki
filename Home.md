@@ -189,10 +189,9 @@ These tags are [XPath1.0](http://en.wikipedia.org/wiki/XPath) queries wrapped
 inside a minimal custom grammar for defining label layout. This grammar
 is defined as:
 
-| | | |
-| ------------- | ------------- | --- |
-| LABEL = R  | LABEL =  | an INFO_TAG may/may not contain Row information |
-| R = R R  | R = {D}  | (any number of) Rows consist of Data surrounded by curly brackets `{}` |
+| ---------- | --------- | --- |
+| LABEL = R  | LABEL =   | an INFO_TAG may/may not contain Row information |
+| R = R R    | R = {D}   | (any number of) Rows consist of Data surrounded by curly brackets `{}` |
 | D = D && D | D = query | Data on the same Row is separated by && and consists of XPath queries |
 
 Since an XPath query returns a list of informations, through this
@@ -254,5 +253,5 @@ All packages and their purposes are documented. A new parser will be
 written as a new package in the `src` folder, which imports everything
 from `parsermethods` (and `utils`, for convenience). The parser
 methods shall reside in a class which will be initialized with a
-`settings` object. The driver (`f2cc.py`) shall both initialize and
+`settings` object. The driver (`f2dot.py`) shall both initialize and
 call these methods.
