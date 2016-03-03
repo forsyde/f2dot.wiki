@@ -189,6 +189,7 @@ These tags are [XPath1.0](http://en.wikipedia.org/wiki/XPath) queries wrapped
 inside a minimal custom grammar for defining label layout. This grammar
 is defined as:
 
+||||
 | ---------- | --------- | --- |
 | LABEL = R  | LABEL =   | an INFO_TAG may/may not contain Row information |
 | R = R R    | R = {D}   | (any number of) Rows consist of Data surrounded by curly brackets `{}` |
