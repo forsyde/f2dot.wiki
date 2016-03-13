@@ -27,7 +27,7 @@ These tags are [XPath1.0](http://en.wikipedia.org/wiki/XPath) queries wrapped
 inside a minimal custom grammar for defining label layout. This grammar
 is defined as:
 
-||||
+| Rule1      | Rule2     | Comment |
 | ---------- | --------- | --- |
 | LABEL = R  | LABEL =   | an INFO_TAG may/may not contain Row information |
 | R = R R    | R = {D}   | (any number of) Rows consist of Data surrounded by curly brackets `{}` |
@@ -42,11 +42,11 @@ list `dataX = [dataX[0], dataX[1], ...]`, the following INFO_TAG
 ```
 will enable f2dot to arrange the lable as:
 ```
-                data1[0]
-                data1[1]
-                  ...
-    data2[0]    data3[0]    data4[0]
-    data2[1]    data3[1]    data4[1]
+               data1[0]
+               data1[1]
+                 ...
+    data2[0] : data3[0] : data4[0]
+    data2[1] : data3[1] : data4[1]
       ...         ...         ...
 ```
 
@@ -79,4 +79,13 @@ SIGNAL_INFO_TAGS={./@moc }
 we get the annotated graph:
 
 [[images/top_labeled.png|align=center|width=200px]]
+
+As of f2dot-0.1.3, XPath queries can include pre-extracted variables for more complex expressions. This extends the previous grammar table with the following rules:
+
+```
+LABEL = V R      LABEL = R      LABEL =      # an INFO_TAG may/may not contain row information (R), prepended by variable expressions (V)
+    V = V V          V = <<q>>               # variable expressions (V) consist of complete queries (q) surounded by << and >>
+    R = R R          R = {D}                 # (any number of) rows (R) consist of data (D) surrounded by curly brackets {}
+    D = D && D       D = v_q                 # data (D) on the same row is separated by && and consists of XPath variable-bound queries (v_q)
+```
 
