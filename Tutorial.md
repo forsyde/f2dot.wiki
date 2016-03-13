@@ -106,3 +106,5 @@ extracting `port` information from the following `leaf_process` node
 	</leaf_process>
 ```
 would print the token values from the process constructor arguments which have matching name as the port name. For this we need to extract the port name as a variable and drop the substring 'port' from it (e.g. `iport1` becomes `i1`). This string is then inserted into the {D} query, matching the values of the token arguments. Using the following configuration file, the previous toy example is plotted as:
+
+[[images/top_var_toks.png|align=center]]
