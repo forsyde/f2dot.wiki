@@ -95,18 +95,14 @@ LEAF_PORT_INFO_TAGS= << concat(substring-before(./@name, 'port'), substring-afte
 ```
 extracting `port` information from the following `leaf_process` node
 ```
-	<leaf_process name="EnergyComputation1">
-		<port name="iport1" type="rav1_t" direction="in"/>
-		<port name="iport2" type="r_t" direction="in"/>
-		<port name="iport3" type="short int" direction="in"/>
-		<port name="oport1" type="pvad_acf0_t.Pfloat" direction="out"/>
-		<process_constructor name="comb3" moc="sdf">
-			<argument name="_func" value="EnergyComputation_func"/>
-			<argument name="o1toks" value="1"/>
-			<argument name="i1toks" value="1"/>
-			<argument name="i2toks" value="1"/>
-			<argument name="i3toks" value="1"/>
+	<leaf_process name="downSampler1">
+		<port name="iport1" type="float" direction="in"/>
+		<port name="oport1" type="float" direction="out"/>
+		<process_constructor name="comb" moc="sdf">
+			<argument name="_func" value="downSampler_func"/>
+			<argument name="o1toks" value="2"/>
+			<argument name="i1toks" value="3"/>
 		</process_constructor>
 	</leaf_process>
 ```
-would print the token values from the process constructor arguments which have matching name as the port name. For this we need to extract the port name as a variable and drop the substring 'port' from it (e.g. `iport1` becomes `i1`). This string is then inserted into the {D} query, matching the values of the token arguments.
+would print the token values from the process constructor arguments which have matching name as the port name. For this we need to extract the port name as a variable and drop the substring 'port' from it (e.g. `iport1` becomes `i1`). This string is then inserted into the {D} query, matching the values of the token arguments. Using the following configuration file, the previous toy example is plotted as:
