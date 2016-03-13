@@ -28,9 +28,9 @@ inside a minimal custom grammar for defining label layout. This grammar
 is defined as:
 
 ```
-LABEL = R      LABEL =        # an INFO_TAG may/may not contain row (R) information 
-    R = R R         R = {D}   # (any number of) rows (R) consist of data (D) surrounded by curly brackets {}
-    D = D && D      D = query # data (D) on the same row is separated by && and consists of XPath queries
+LABEL = R      LABEL =       # an INFO_TAG may/may not contain row (R) information 
+    R = R R        R = {D}   # (any number of) rows (R) consist of data (D) surrounded by curly brackets {}
+    D = D && D     D = q     # data (D) on the same row is separated by && and consists of XPath queries (q)
 ```
 
 Since an XPath query returns a list of informations, through this
@@ -81,11 +81,32 @@ we get the annotated graph:
 [[images/top_labeled.png|align=center|width=200px]]
 
 As of f2dot-0.1.3, XPath queries can include pre-extracted variables for more complex expressions. This extends the previous grammar table with the following rules:
-
 ```
 LABEL = V R      LABEL = R      LABEL =      # an INFO_TAG may/may not contain row information (R), prepended by variable expressions (V)
     V = V V          V = <<q>>               # variable expressions (V) consist of complete queries (q) surounded by << and >>
     R = R R          R = {D}                 # (any number of) rows (R) consist of data (D) surrounded by curly brackets {}
     D = D && D       D = v_q                 # data (D) on the same row is separated by && and consists of XPath variable-bound queries (v_q)
 ```
+Data querries (v_q) are now variable-bound, meaning that they might call variables of form `$i` (with `i` in `[1..]` being the index of the V expression). These variables are extracted by the querries (q) before evaluating (v_q) and replaced in (v_q), rendering them valid XPath expressions. 
 
+For example the expression for `LEAF_PORT_INFO_TAGS`:
+```
+LEAF_PORT_INFO_TAGS= << concat(substring-before(./@name, 'port'), substring-after(./@name, 'port')) >> { ./../process_constructor/argument[contains(@name , '$1')]/@value && ./@type }
+```
+extracting `port` information from the following `leaf_process` node
+```
+	<leaf_process name="EnergyComputation1">
+		<port name="iport1" type="rav1_t" direction="in"/>
+		<port name="iport2" type="r_t" direction="in"/>
+		<port name="iport3" type="short int" direction="in"/>
+		<port name="oport1" type="pvad_acf0_t.Pfloat" direction="out"/>
+		<process_constructor name="comb3" moc="sdf">
+			<argument name="_func" value="EnergyComputation_func"/>
+			<argument name="o1toks" value="1"/>
+			<argument name="i1toks" value="1"/>
+			<argument name="i2toks" value="1"/>
+			<argument name="i3toks" value="1"/>
+		</process_constructor>
+	</leaf_process>
+```
+would print the token values from the process constructor arguments which have matching name as the port name. For this we need to extract the port name as a variable and drop the substring 'port' from it (e.g. `iport1` becomes `i1`). This string is then inserted into the {D} query, matching the values of the token arguments.
