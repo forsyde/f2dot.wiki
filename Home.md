@@ -1,10 +1,17 @@
-# f2dot
+# f2dot wiki
  
 [f2dot](https://github.com/shaniaki/f2dot) stands for ForSyDe-to-DOT graph. It
 plots any (currently) [ForSyDe-SystemC](https://github.com/shaniaki/ForSyDe-SystemC)
 generated XML intermediate representation into [DOT](http://www.graphviz.org/) graphs, or any visual representation for them.
 
-# Usage
+## Navigation
+
+Here you can find more information if you are looking for:
+ * [how to install and run the tools](https://github.com/forsyde/f2dot/wiki/Installation)
+ * [a tutorial](https://github.com/forsyde/f2dot/wiki/Tutorial)
+ * [development recommendations & hackers guide](https://github.com/forsyde/f2dot/wiki/Development)
+
+## Usage
 
 
 The user has multiple possibilities to customize the output graph either
