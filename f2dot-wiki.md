@@ -1,4 +1,3 @@
-# f2dot wiki
  
 [f2dot](https://github.com/shaniaki/f2dot) stands for ForSyDe-to-DOT graph. It
 plots any (currently) [ForSyDe-SystemC](https://github.com/shaniaki/ForSyDe-SystemC)
