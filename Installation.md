@@ -1,5 +1,3 @@
-## Installation
-
 The tool has been developed in
 [Python](https://www.python.org/) and it is distributed as
 either a [distutils](https://docs.python.org/2/library/distutils.html)
