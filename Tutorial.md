@@ -1,0 +1,82 @@
+
+In this tutorial, a few features of f2dot will be presented. All
+examples will work on the toySDF example presented in the [Synchronous
+Dataflow Tutorial](https://github.com/shaniaki/ForSyDe-SystemC/wiki/SDFTutorial).
+As suggested in the tool's help document, the output is controlled by the
+options in the config file. Some command line arguments override these
+options, for user convenience.
+
+Running the f2dot tool on toySDF's `top.xml` with the default options,
+outputs the following graph:
+
+[[images/top_default.png|align=center]]
+
+Altering the direction or detail level, we get the following graphs:
+
+| `f2dot top.xml --dir=TB`  | `f2dot top.xml --dir=TB --level=1` |
+| ------------------------- | ---------------------------------- |
+| [[images/top_TB.png|width=200px|align=center]] | [[images/top_TB_L1.png|width=200px|align=center]] |
+
+
+The config file has numerous other options for customizing the output.
+Since they are all documented, we shall only focus on the most important
+ones: the *information tags*. They define what information should appear
+as labels on the different elements of the output graph.
+
+These tags are [XPath1.0](http://en.wikipedia.org/wiki/XPath) queries wrapped
+inside a minimal custom grammar for defining label layout. This grammar
+is defined as:
+
+||||
+| ---------- | --------- | --- |
+| LABEL = R  | LABEL =   | an INFO_TAG may/may not contain Row information |
+| R = R R    | R = {D}   | (any number of) Rows consist of Data surrounded by curly brackets `{}` |
+| D = D && D | D = query | Data on the same Row is separated by && and consists of XPath queries |
+
+Since an XPath query returns a list of informations, through this
+grammar f2dot takes care of merging and zipping data in a relevant
+manner for the user. For example, assuming that `queryX` returns a
+list `dataX = [dataX[0], dataX[1], ...]`, the following INFO_TAG
+```
+{query1} {query2 && query3 && query4}
+```
+will enable f2dot to arrange the lable as:
+```
+                data1[0]
+                data1[1]
+                  ...
+    data2[0]    data3[0]    data4[0]
+    data2[1]    data3[1]    data4[1]
+      ...         ...         ...
+```
+
+A good tutorial for XPath syntax may be found [here](http://www.w3schools.com/XPath/xpath_syntax.asp). Based
+on that, the following query
+```
+./process_constructor/argument[@name='_func']/../argument/@name | ./process_constructor[@name='delay']/@moc
+```
+can be translated to
+>return all the values of the attribute `name` of the nodes tagged `argument`
+which are children of node `process_constructor` **IF** the node
+`process_constructor` has at least one child node `argument`
+having an attribute `name` with the value `_func` **|
+ALSO**, return all the values of the attribute `moc` of the nodes
+tagged `process_constructor` **IF** this node has least one
+attribute `name` with the value `delay`.
+
+Putting this new knowledge in practice, we can play around with what
+information we want extracted from the ForSyDe-XML files and plotted as
+node labels in the output graph. For example, if we alter the
+`f2dot.config` file with the following INFO_TAGS
+```DIRECTION=TB
+LEAF_INFO_TAGS={ ./@name } {./process_constructor/argument[@name='_func']/../argument/@name | ./process_constructor[@name='delay']/@moc && ./process_constructor/argument[@name='_func']/../argument/@value}
+COMPOSITE_INFO_TAGS={./@name } {  name(./@component_name) && ./@component_name }
+LEAF_PORT_INFO_TAGS= {./@name && ./@type }
+COMPOSITE_PORT_INFO_TAGS={./@name }{ ./@direction }
+SIGNAL_INFO_TAGS={./@moc }
+
+```
+we get the annotated graph:
+
+[[images/top_labeled.png|align=center|width=200px]]
+
