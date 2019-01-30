@@ -15,7 +15,7 @@ Altering the direction or detail level, we get the following graphs:
 
 | `f2dot top.xml --dir=TB`  | `f2dot top.xml --dir=TB --level=1` |
 | ------------------------- | ---------------------------------- |
-| [[images/top_TB.png|width=200px|align=center]] | [[images/top_TB_L1.png|width=200px|align=center]] |
+| [[images/top_TB.png]] | [[images/top_TB_L1.png]] |
 
 
 The config file has numerous other options for customizing the output.
